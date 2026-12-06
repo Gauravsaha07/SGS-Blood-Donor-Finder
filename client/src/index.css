@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-surface: 248 250 252;
+    --bg-muted: 241 245 249;
+    --bg-card: 255 255 255;
+    --text-primary: 15 23 42;
+    --text-muted: 100 116 139;
+    --border-subtle: 226 232 240;
+    --sidebar-width: 0px;
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --sidebar-width: 80px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    :root {
+      --sidebar-width: 264px;
+    }
+  }
+
+  .dark {
+    --bg-surface: 10 15 26;
+    --bg-muted: 17 24 39;
+    --bg-card: 20 29 47;
+    --text-primary: 248 250 252;
+    --text-muted: 148 163 184;
+    --border-subtle: 38 50 72;
+  }
+
+  body {
+    @apply bg-surface text-ink font-sans transition-colors duration-200;
+  }
+
+  * {
+    border-color: rgb(var(--border-subtle));
+  }
+}
+
+@layer utilities {
+  .card-surface {
+    @apply bg-surface-card border rounded-2xl shadow-soft;
+  }
+
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+.leaflet-container {
+  z-index: 0 !important;
+  font-family: inherit;
+}
+
+.dark .leaflet-tile-pane {
+  filter: brightness(0.82) invert(1) contrast(0.9) hue-rotate(200deg) saturate(0.45);
+}
+
+.dark .leaflet-control-attribution {
+  background: rgba(15, 23, 42, 0.78) !important;
+  color: #94a3b8 !important;
+}
+
+.dark .leaflet-control-attribution a {
+  color: #cbd5e1 !important;
+}
